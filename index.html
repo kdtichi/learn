@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tutored Spot</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Tutored Spot is an independent education service that helps U.S. investors open a brokerage account, place a first trade, and find the right support path at their broker.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="notice">
+  <div class="container">
+    <p>Tutored Spot is an independent education service. We are not a broker-dealer, investment adviser, or crypto exchange, and we are not affiliated with any firm named on this site. Investing involves risk, including loss of principal.</p>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="container nav">
+    <a class="logo" href="#home" aria-label="Tutored Spot home">
+      <span class="logo-mark">TS</span>
+      <span>Tutored Spot<small>U.S. investor lessons</small></span>
+    </a>
+    <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="nav-links">Menu</button>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="#learn">How to invest</a></li>
+      <li><a href="#brokers">Brokers</a></li>
+      <li><a href="#guides">Guides</a></li>
+      <li><a href="#support">Broker support</a></li>
+      <li><a href="#about">About</a></li>
+      <li><button class="btn btn-primary btn-sm" data-open-help>Ask a tutor</button></li>
+    </ul>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- HOME -->
+<div class="view" data-view="home">
+  <section class="hero">
+    <div class="container">
+      <div class="hero-grid">
+        <div>
+          <span class="pill"><span class="dot"></span>For U.S. residents · Lessons reviewed November 2026</span>
+          <h1>Open the account. Place the first trade. Know who to call.</h1>
+          <p class="lead">Plain-English lessons for new investors, from picking an account type to reading an order ticket. When something goes wrong, we show you the official way to reach your broker.</p>
+          <div class="hero-actions">
+            <button class="btn btn-primary" data-open-help>Ask a tutor</button>
+            <a class="btn btn-ghost" href="#learn">Start the free lesson</a>
+          </div>
+        </div>
+        <aside class="desk-card" aria-label="What a tutor helps with">
+          <span class="tag">Tutor desk · Education only</span>
+          <h3 style="margin-top:8px">A tutor can walk you through</h3>
+          <ul class="checklist">
+            <li>Choosing between a taxable account, Roth IRA, or traditional IRA</li>
+            <li>Funding by bank transfer and placing your first market or limit order</li>
+            <li>Finding your broker's official support channel and opening a case</li>
+          </ul>
+          <div class="ticket" aria-label="Example order ticket">
+            <div><span>Symbol</span><strong>VTI</strong></div>
+            <div><span>Action</span><strong>Buy</strong></div>
+            <div><span>Order type</span><strong>Limit · $281.40</strong></div>
+            <div><span>Quantity</span><strong>2 shares</strong></div>
+            <div><span>Time in force</span><strong>Day</strong></div>
+            <div><span>Est. cost</span><strong>$562.80</strong></div>
+          </div>
+          <p class="meta" style="margin:10px 0 0">Example ticket for teaching only. Not a recommendation.</p>
+        </aside>
+      </div>
+      <div class="trust">
+        <div><strong>Independent</strong><span>No broker pays for placement</span></div>
+        <div><strong>U.S. accounts</strong><span>Rules for U.S. residents only</span></div>
+        <div><strong>No logins</strong><span>We never ask for passwords</span></div>
+        <div><strong>Official paths</strong><span>Support links go to the broker</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="container">
+      <div class="section-head">
+        <div><span class="eyebrow">Where to begin</span><h2>Start with the task in front of you</h2></div>
+        <p>Most new investors get stuck at one of three points. Pick yours.</p>
+      </div>
+      <div class="grid grid-3">
+        <div class="card"><span class="num">Open</span><h3>Pick a broker and account</h3><p>Compare fees, minimums, and account types before you hand over any money.</p><a class="btn btn-ghost btn-sm" href="#brokers">Browse brokers</a></div>
+        <div class="card"><span class="num">Invest</span><h3>Learn the first trade</h3><p>Funding, order types, settlement, and what the numbers on a quote screen mean.</p><a class="btn btn-ghost btn-sm" href="#learn">Read the lesson</a></div>
+        <div class="card"><span class="num">Support</span><h3>Get a problem fixed</h3><p>Locked account, stuck transfer, or a trade you don't recognize. Find the right desk.</p><a class="btn btn-ghost btn-sm" href="#support">See support paths</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="section-head">
+        <div><span class="eyebrow">Broker guides</span><h2>Seven firms, explained plainly</h2></div>
+        <a href="#brokers">All seven firms →</a>
+      </div>
+      <div class="grid grid-4" id="home-brokers"></div>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="container">
+      <div class="section-head">
+        <div><span class="eyebrow">Tutor sessions</span><h2>How a tutor request works</h2></div>
+        <p>Free, by email, and education only. You stay in control of your account the whole time.</p>
+      </div>
+      <div class="steps">
+        <div class="step"><h3>Send a question</h3><p>Tell us which broker you use and what you're trying to do. Leave out passwords and account numbers.</p></div>
+        <div class="step"><h3>Get a written answer</h3><p>A tutor replies by email with a reference number, usually within 3 to 4 business hours.</p></div>
+        <div class="step"><h3>Act on it yourself</h3><p>You make any change in your own broker app, or contact the broker through the official channel we point to.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="section-head">
+        <div><span class="eyebrow">Guide library</span><h2>Recent guides</h2></div>
+        <a href="#guides">All guides →</a>
+      </div>
+      <div class="grid grid-3" id="home-guides"></div>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="container">
+      <div class="section-head"><div><span class="eyebrow">FAQ</span><h2>Before you send anything</h2></div></div>
+      <div class="faq">
+        <details><summary>Are you part of my broker?</summary><p>No. Tutored Spot is independent and is not affiliated with, endorsed by, or paid by any broker on this site. Brand names are used only to identify the firms we write about.</p></details>
+        <details><summary>Will my question reach my broker?</summary><p>No. We can't see or change your account and we don't forward anything to the firm. If your issue needs the broker, we tell you exactly where to contact them.</p></details>
+        <details><summary>Will you ask for my password, SSN, or 2FA code?</summary><p>Never. No one at Tutored Spot will ask for passwords, one-time codes, Social Security numbers, account numbers, or recovery phrases. If someone claiming to be us does, don't reply.</p></details>
+        <details><summary>Do you tell me what to buy?</summary><p>No. We explain how accounts, orders, and fees work. We don't recommend securities or give personalized investment, tax, or legal advice.</p></details>
+        <details><summary>Who can use Tutored Spot?</summary><p>Our lessons are written for U.S. residents aged 18 or older using U.S.-regulated brokers.</p></details>
+        <details><summary>What does a tutor request cost?</summary><p>Nothing. Lessons and tutor replies are free.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="cta-band">
+        <div><h2>Stuck on a step?</h2><p>Answer four quick questions and a tutor will reply by email within 3 to 4 business hours.</p></div>
+        <button class="btn btn-primary" data-open-help>Ask a tutor</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- LEARN -->
+<div class="view" data-view="learn" hidden>
+  <div class="page-head"><div class="container">
+    <div class="crumbs"><a href="#home">Home</a> / How to invest</div>
+    <h1>How to invest: your first account and first trade</h1>
+    <p>A 12-minute lesson for U.S. beginners. Read it top to bottom once, then keep it open while you set things up.</p>
+  </div></div>
+  <section><div class="container layout-side">
+    <article class="prose">
+      <h2 id="l-account">1. Choose an account type</h2>
+      <p>The account type decides how your money is taxed. You can hold the same investments in any of them.</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Account</th><th>Tax treatment</th><th>2026 contribution limit</th><th>Withdrawals</th></tr></thead>
+        <tbody>
+          <tr><td>Individual (taxable)</td><td>Taxed on dividends and gains each year</td><td>No limit</td><td>Any time</td></tr>
+          <tr><td>Roth IRA</td><td>Contribute after tax, qualified withdrawals tax-free</td><td>$7,500 ($8,600 age 50+)</td><td>Earnings restricted before 59½</td></tr>
+          <tr><td>Traditional IRA</td><td>Contributions may be deductible, withdrawals taxed</td><td>$7,500 ($8,600 age 50+)</td><td>Penalty before 59½ in most cases</td></tr>
+        </tbody>
+      </table></div>
+      <p class="meta" style="margin-top:8px">Limits shown as published by the IRS for 2026. Income limits apply to Roth contributions. Confirm on irs.gov.</p>
+
+      <h2 id="l-open">2. Open the account</h2>
+      <p>Expect to provide your legal name, address, date of birth, Social Security number, employment status, and a few questions about your experience. Brokers are required to collect this. Give it only inside the broker's own app or website.</p>
+      <div class="callout"><p>Type the broker's address yourself or use the official app store listing. Don't open accounts through links in texts or social media ads.</p></div>
+
+      <h2 id="l-fund">3. Fund it</h2>
+      <ul>
+        <li><strong>ACH bank transfer:</strong> free at most brokers, usually 1 to 3 business days.</li>
+        <li><strong>Wire:</strong> same day, often with a bank fee.</li>
+        <li><strong>ACATS transfer:</strong> moves holdings from another broker, typically 5 to 7 business days.</li>
+      </ul>
+
+      <h2 id="l-order">4. Place your first order</h2>
+      <p>An order ticket has five parts: symbol, buy or sell, order type, quantity (or dollar amount), and time in force.</p>
+      <ul>
+        <li><strong>Market order:</strong> fills right away at the best available price. The price you see may change before it fills.</li>
+        <li><strong>Limit order:</strong> fills only at your price or better. It may not fill at all.</li>
+        <li><strong>Stop order:</strong> becomes a market order once the price reaches a level you set.</li>
+        <li><strong>Day vs. GTC:</strong> a day order expires at the close; good-'til-canceled stays open, usually up to 60 to 180 days depending on the broker.</li>
+      </ul>
+
+      <h2 id="l-settle">5. Understand settlement and statements</h2>
+      <p>U.S. stock and ETF trades settle one business day after the trade (T+1). Your broker sends trade confirmations right away and a statement each month you have activity. Keep your year-end 1099 for taxes.</p>
+
+      <h2 id="l-protect">6. Know what protects you</h2>
+      <p>SIPC protects customers of member brokers up to $500,000, including $250,000 for cash, if the firm fails. It does not protect against market losses. Cash swept to a bank may be FDIC-insured instead, up to the bank's limits.</p>
+    </article>
+    <aside class="side card">
+      <h3>In this lesson</h3>
+      <nav class="toc">
+        <a href="#learn" data-scroll="l-account">1. Account type</a>
+        <a href="#learn" data-scroll="l-open">2. Open the account</a>
+        <a href="#learn" data-scroll="l-fund">3. Fund it</a>
+        <a href="#learn" data-scroll="l-order">4. First order</a>
+        <a href="#learn" data-scroll="l-settle">5. Settlement</a>
+        <a href="#learn" data-scroll="l-protect">6. Protections</a>
+      </nav>
+      <button class="btn btn-primary btn-sm" style="margin-top:16px" data-open-help>Ask a tutor</button>
+    </aside>
+  </div></section>
+</div>
+
+<!-- BROKERS -->
+<div class="view" data-view="brokers" hidden>
+  <div class="page-head"><div class="container">
+    <div class="crumbs"><a href="#home">Home</a> / Brokers</div>
+    <h1>Broker guides</h1>
+    <p>What each firm is known for, who it tends to suit, and where to find its official support. Facts change, so we date every review.</p>
+  </div></div>
+  <section><div class="container">
+    <div class="filters" id="broker-filters" role="group" aria-label="Filter brokers"></div>
+    <div class="grid grid-3" id="broker-list"></div>
+  </div></section>
+</div>
+
+<!-- BROKER DETAIL -->
+<div class="view" data-view="broker" hidden>
+  <section><div class="container" id="broker-detail"></div></section>
+</div>
+
+<!-- GUIDES -->
+<div class="view" data-view="guides" hidden>
+  <div class="page-head"><div class="container">
+    <div class="crumbs"><a href="#home">Home</a> / Guides</div>
+    <h1>Guide library</h1>
+    <p>Short, task-based walkthroughs. Each one is written for a specific broker and checked against its current app.</p>
+  </div></div>
+  <section><div class="container"><div class="grid grid-3" id="guide-list"></div></div></section>
+</div>
+
+<!-- GUIDE DETAIL -->
+<div class="view" data-view="guide" hidden>
+  <section><div class="container" id="guide-detail"></div></section>
+</div>
+
+<!-- SUPPORT -->
+<div class="view" data-view="support" hidden>
+  <div class="page-head"><div class="container">
+    <div class="crumbs"><a href="#home">Home</a> / Broker support</div>
+    <h1>Broker support paths</h1>
+    <p>Problems with your account can only be fixed by your broker. Here is how to reach each one safely.</p>
+  </div></div>
+  <section><div class="container layout-side">
+    <div class="prose">
+      <div class="callout"><p>Look up support contacts inside your broker's app or on the website you typed in yourself. Scammers buy search ads and post fake support numbers.</p></div>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Broker</th><th>Where to find official support</th></tr></thead>
+        <tbody id="support-table"></tbody>
+      </table></div>
+      <h2>Common problems and what to do</h2>
+      <ul>
+        <li><strong>Locked out:</strong> use "Forgot password" in the official app. Never share a reset code with anyone.</li>
+        <li><strong>Transfer stuck:</strong> check the transfer status page, then contact the broker with the date and amount.</li>
+        <li><strong>Trade you don't recognize:</strong> change your password, turn on two-factor authentication, and call the broker's fraud line from its app.</li>
+        <li><strong>Complaint not resolved:</strong> you can file with FINRA's investor complaint center or the SEC's Office of Investor Education.</li>
+      </ul>
+    </div>
+    <aside class="side card">
+      <h3>Not sure what to ask?</h3>
+      <p>A tutor can help you write a clear message to your broker.</p>
+      <button class="btn btn-primary btn-sm" data-open-help>Ask a tutor</button>
+    </aside>
+  </div></section>
+</div>
+
+<!-- ABOUT -->
+<div class="view" data-view="about" hidden>
+  <div class="page-head"><div class="container">
+    <div class="crumbs"><a href="#home">Home</a> / About</div>
+    <h1>About Tutored Spot</h1>
+    <p>We teach the mechanics of investing so beginners can act with confidence and avoid costly mistakes.</p>
+  </div></div>
+  <section><div class="container prose">
+    <h2>What we do</h2>
+    <p>Tutored Spot publishes free lessons and broker guides for U.S. investors, and answers questions by email. Our tutors explain how things work. They do not manage money or recommend investments.</p>
+    <h2>How we stay independent</h2>
+    <ul>
+      <li>No broker pays for reviews, rankings, or placement.</li>
+      <li>We never handle client money or account access.</li>
+      <li>Every guide shows the date it was last checked.</li>
+    </ul>
+    <h2>Editorial standards</h2>
+    <p>Guides are written from the broker's public documentation and its live app, then reviewed by a second editor. If you find an error, tell us through the tutor form and we'll fix it.</p>
+  </div></section>
+</div>
+
+<!-- LEGAL -->
+<div class="view" data-view="legal" hidden>
+  <div class="page-head"><div class="container">
+    <div class="crumbs"><a href="#home">Home</a> / Legal</div>
+    <h1>Disclosures, privacy and terms</h1>
+  </div></div>
+  <section><div class="container prose">
+    <h2 id="disclosures">Disclosures</h2>
+    <p>Tutored Spot provides general education only. Nothing on this site is an offer, solicitation, or recommendation to buy or sell any security. Investing involves risk, including possible loss of principal. Past performance does not guarantee future results.</p>
+    <h2 id="privacy">Privacy</h2>
+    <p>We collect only what you put in the tutor form: your name, email, optional phone number, and your question. We use it to reply to you and nothing else. We don't sell personal data. Ask us to delete your messages at any time.</p>
+    <h2 id="terms">Terms</h2>
+    <p>By using this site you agree that its content is educational, that you remain responsible for your own investment decisions, and that you will not send us passwords, account numbers, or other credentials.</p>
+  </div></section>
+</div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <a class="logo" href="#home"><span class="logo-mark">TS</span><span>Tutored Spot</span></a>
+        <p style="margin-top:12px;max-width:320px">Independent lessons for U.S. investors. Learn the mechanics, then act on your own terms.</p>
+      </div>
+      <div><h4>Learn</h4><ul><li><a href="#learn">How to invest</a></li><li><a href="#brokers">Broker guides</a></li><li><a href="#guides">Guide library</a></li></ul></div>
+      <div><h4>Help</h4><ul><li><a href="#support">Broker support</a></li><li><button class="btn btn-ghost btn-sm" data-open-help>Ask a tutor</button></li></ul></div>
+      <div><h4>Company</h4><ul><li><a href="#about">About</a></li><li><a href="#legal">Disclosures</a></li><li><a href="#legal">Privacy &amp; terms</a></li></ul></div>
+    </div>
+    <div class="disclaimer">
+      <p>Tutored Spot is an independent educational website. It is not a broker-dealer, investment adviser, bank, or crypto exchange, and is not affiliated with any firm mentioned. Firm names are trademarks of their owners. All investing carries risk, including loss of principal. Past performance does not guarantee future results. SIPC protects securities customers of member firms up to $500,000 (including $250,000 for cash) if a firm fails; it does not protect against losses from market declines. FDIC insurance covers deposits at insured banks only.</p>
+      <p>© 2026 Tutored Spot. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- Help modal -->
+<div class="modal" id="help-modal" role="dialog" aria-modal="true" aria-labelledby="help-title" hidden>
+  <div class="modal-box">
+    <button class="modal-close" id="help-close" aria-label="Close">×</button>
+    <h2 id="help-title" style="font-size:1.4rem">Ask a tutor</h2>
+    <div class="progress" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+    <div class="warn">Never send passwords, 2FA codes, recovery phrases, Social Security numbers, or account numbers. We will never ask for them.</div>
+    <form id="help-form" novalidate>
+      <div class="form-step active" data-step="0">
+        <div class="field"><label for="f-name">Your first name</label><input id="f-name" name="name" autocomplete="given-name" required></div>
+        <div class="field"><label for="f-email">Email for the reply</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
+      </div>
+      <div class="form-step" data-step="1">
+        <div class="field"><label for="f-broker">Which broker do you use?</label>
+          <select id="f-broker" name="broker" required><option value="">Choose one</option></select></div>
+        <div class="field"><label for="f-topic">What do you need help with?</label>
+          <select id="f-topic" name="topic" required>
+            <option value="">Choose one</option><option>Opening an account</option><option>Funding or transfers</option><option>Placing an order</option><option>Finding broker support</option><option>Something else</option>
+          </select></div>
+      </div>
+      <div class="form-step" data-step="2">
+        <div class="field"><label for="f-msg">Describe your question</label><textarea id="f-msg" name="message" rows="5" required placeholder="Example: I funded my Roth IRA but the money shows as pending. How long does that usually take?"></textarea></div>
+        <div class="field"><label for="f-phone">Phone (optional)</label><input id="f-phone" name="phone" type="tel" autocomplete="tel"></div>
+      </div>
+      <div class="form-step" data-step="3">
+        <div class="success">
+          <div class="big">✓</div>
+          <h3>Request ready</h3>
+          <p id="help-ref"></p>
+          <p class="meta">This demo site has no backend yet, so nothing was sent. Connect the form to your email service before launch.</p>
+        </div>
+      </div>
+      <p class="meta" id="form-error" role="alert" style="color:var(--warn-ink)"></p>
+      <div class="form-nav" id="form-nav">
+        <button type="button" class="btn btn-ghost" id="f-back">Back</button>
+        <button type="submit" class="btn btn-primary" id="f-next">Next</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script src="assets/app.js"></script>
+</body>
+</html>
