@@ -17,15 +17,26 @@
     wait_for_update: 500
   });
 
-  function read() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
-  function save(v) { try { localStorage.setItem(KEY, v); } catch (e) { /* storage blocked */ } }
+  var MAX_AGE = 365 * 24 * 60 * 60 * 1000; // ask again after 12 months
+  var GPC = navigator.globalPrivacyControl === true; // Global Privacy Control = opt out of ad sharing
+
+  function read() {
+    try {
+      var raw = JSON.parse(localStorage.getItem(KEY) || "null");
+      if (!raw || !raw.v || Date.now() - raw.t > MAX_AGE) return null;
+      return raw.v;
+    } catch (e) { return null; }
+  }
+  function save(v) { try { localStorage.setItem(KEY, JSON.stringify({ v: v, t: Date.now() })); } catch (e) { /* storage blocked */ } }
   function apply(v) {
-    var g = v === "granted" ? "granted" : "denied";
-    gtag("consent", "update", { ad_storage: g, ad_user_data: g, ad_personalization: g, analytics_storage: g });
+    var a = v === "granted" ? "granted" : "denied";
+    var ads = GPC ? "denied" : a;
+    gtag("consent", "update", { ad_storage: ads, ad_user_data: ads, ad_personalization: ads, analytics_storage: a });
   }
 
   var choice = read();
   if (choice) apply(choice);
+  else if (GPC) apply("denied");
 
   if (GTAG_ID) {
     var s = document.createElement("script");
