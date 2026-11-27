@@ -108,7 +108,7 @@
       '<h2>Key facts</h2><div class="table-wrap"><table><tbody>' +
       b.facts.map(function (f) { return '<tr><th scope="row">' + esc(f[0]) + '</th><td>' + esc(f[1]) + '</td></tr>'; }).join("") +
       '</tbody></table></div><p class="meta" style="margin-top:8px">Fees and features change. Confirm on the broker\'s own website before opening an account.</p>' +
-      '<h2>Official support</h2><div class="callout"><p>' + esc(b.support) + '</p></div>' +
+      '<h2>How to contact ' + esc(b.name) + '</h2><div class="callout"><p>' + esc(b.support) + ' Tutored Spot is not affiliated with ' + esc(b.name) + ' and cannot help with your account.</p></div>' +
       (guides.length ? '<h2>Guides for ' + esc(b.name) + '</h2><div class="grid">' + guides.map(guideCard).join("") + '</div>' : '') +
       '</article><aside class="side card"><h3>Questions about ' + esc(b.name) + '?</h3><p>A tutor can explain any step. We never need your login.</p>' +
       '<button class="btn btn-primary btn-sm" data-open-help data-broker="' + esc(b.name) + '">Ask a tutor</button></aside></div>';
@@ -153,7 +153,7 @@
     $("#nav-links").classList.remove("open");
     $("#menu-btn").setAttribute("aria-expanded", "false");
     window.scrollTo(0, 0);
-    var titles = { home: "Tutored Spot", learn: "How to invest", brokers: "Broker guides", guides: "Guide library", support: "Broker support", about: "About", legal: "Disclosures, privacy and terms" };
+    var titles = { home: "Tutored Spot", learn: "How to invest", brokers: "Broker guides", guides: "Guide library", support: "Broker support", about: "About" };
     var h1 = $('[data-view="' + view + '"] h1');
     document.title = view === "home" ? "Tutored Spot" : (titles[view] || (h1 ? h1.textContent : "")) + " · Tutored Spot";
   }
