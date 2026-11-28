@@ -11,6 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="assets/styles.css">
+<script src="assets/theme.js"></script>
 <script src="assets/consent.js"></script>
 </head>
 <body>
@@ -18,7 +19,7 @@
 
 <div class="notice">
   <div class="container">
-    <p>Tutored Spot publishes free educational content only. We are not a broker-dealer or investment adviser, we don't give personalized advice, and we are not affiliated with any company named on this site. Investing involves risk, including loss of principal.</p>
+    <p>Free educational content only, not investment advice. Not affiliated with any broker. <a href="disclosures.html">Read our disclosures</a></p>
   </div>
 </div>
 
@@ -28,7 +29,17 @@
       <span class="logo-mark">TS</span>
       <span>Tutored Spot<small>Free investing lessons</small></span>
     </a>
-    <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="nav-links">Menu</button>
+    <div class="nav-tools">
+      <button class="search-btn" id="search-btn" type="button" aria-label="Search the site" aria-keyshortcuts="/ Control+K">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <span class="search-label">Search</span><kbd>/</kbd>
+      </button>
+      <button class="icon-btn" id="theme-btn" type="button" aria-label="Switch theme">
+        <svg class="i-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z" fill="currentColor"/></svg>
+        <svg class="i-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg>
+      </button>
+      <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="nav-links">Menu</button>
+    </div>
     <ul class="nav-links" id="nav-links">
       <li><a href="#lessons">Lessons</a></li>
       <li><a href="#guides">Guides</a></li>
@@ -39,6 +50,7 @@
       <li><a href="#about">About</a></li>
     </ul>
   </div>
+  <div class="read-progress" aria-hidden="true"><span id="read-bar"></span></div>
 </header>
 
 <main id="main">
@@ -56,6 +68,8 @@
             <a class="btn btn-primary" href="#lesson-first-account">Start lesson 1</a>
             <a class="btn btn-ghost" href="#glossary">Browse the glossary</a>
           </div>
+          <p class="hero-meta"><span>8 lessons</span><span>6 guides</span><span>40 glossary terms</span><span>About 75 minutes in total</span></p>
+          <div class="continue" id="continue" hidden></div>
         </div>
         <aside class="desk-card" aria-label="Anatomy of an order ticket">
           <span class="tag">From lesson 2 · Anatomy of an order ticket</span>
@@ -143,7 +157,10 @@
     <h1>Investing lessons</h1>
     <p>A free eight-part course for U.S. beginners. Each lesson takes about ten minutes and ends with key takeaways and a short quiz.</p>
   </div></div>
-  <section><div class="container"><div class="grid grid-2" id="lesson-list"></div></div></section>
+  <section><div class="container">
+    <div class="course-progress" id="course-progress"></div>
+    <div class="grid grid-2" id="lesson-list"></div>
+  </div></section>
 </div>
 
 <!-- LESSON DETAIL -->
@@ -199,6 +216,7 @@
   </div></div>
   <section><div class="container">
     <div class="field" style="max-width:420px"><label for="glossary-search">Search terms</label><input id="glossary-search" type="search" placeholder="Try “spread” or “Roth”" autocomplete="off"></div>
+    <nav class="az" id="glossary-az" aria-label="Jump to letter"></nav>
     <dl class="glossary" id="glossary-list"></dl>
     <p class="meta" id="glossary-empty" hidden>No terms match your search.</p>
   </div></section>
@@ -326,6 +344,22 @@
     </div>
   </div>
 </footer>
+
+<div class="search-modal" id="search-modal" hidden>
+  <div class="search-box" role="dialog" aria-modal="true" aria-label="Search Tutored Spot">
+    <div class="search-input">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <input id="search-input" type="search" placeholder="Search lessons, guides, brokers and terms" autocomplete="off" aria-controls="search-results" aria-autocomplete="list">
+      <button class="esc" id="search-close" type="button">Esc</button>
+    </div>
+    <ul class="search-results" id="search-results" role="listbox"></ul>
+    <p class="search-hint">Use ↑ ↓ to move, Enter to open</p>
+  </div>
+</div>
+
+<button class="to-top" id="to-top" type="button" aria-label="Back to top" hidden>
+  <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button>
 
 <div class="cookie" id="cookie-banner" role="region" aria-label="Cookie choices" hidden>
   <div class="container cookie-inner">
