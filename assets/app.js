@@ -119,7 +119,8 @@
     var n = doneCount();
     return '<a class="back" href="#lessons">← All lessons</a>' +
       '<div class="layout-side"><article class="prose">' +
-      '<span class="meta">Lesson ' + (i + 1) + ' of ' + LESSONS.length + ' · ' + l.level + ' · ' + l.mins + ' min · ' + REVIEWED + '</span>' +
+      '<div class="lesson-meta"><span class="meta">Lesson ' + (i + 1) + ' of ' + LESSONS.length + ' · ' + l.level + ' · ' + l.mins + ' min read · ' + REVIEWED + '</span>' +
+      '<button type="button" class="copy-btn" data-copy-link>Copy link</button></div>' +
       '<h1 tabindex="-1">' + esc(l.title) + '</h1><p class="lead">' + esc(l.summary) + '</p>' + body +
       '<div class="takeaways"><h2 id="s-key-takeaways">Key takeaways</h2><ul>' + l.takeaways.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join("") + '</ul></div>' +
       '<h2 id="s-quiz">Check your understanding</h2><div class="quiz">' + quiz + '</div>' +
@@ -191,7 +192,7 @@
     var fs = input.closest(".q"), ok = String(input.value) === fs.dataset.correct;
     var right = fs.querySelectorAll("label")[+fs.dataset.correct].textContent.trim();
     fs.classList.toggle("is-right", ok); fs.classList.toggle("is-wrong", !ok);
-    fs.querySelector(".q-result").textContent = ok ? "Correct." : "Not quite. The answer is: " + right + ".";
+    fs.querySelector(".q-result").textContent = ok ? "That's right." : "Not quite. It's " + right + ".";
     updateScore();
   });
   document.addEventListener("click", function (e) {
@@ -199,6 +200,23 @@
     $all("#lesson-detail .q").forEach(function (q) { q.classList.remove("is-right", "is-wrong"); q.querySelector(".q-result").textContent = ""; $all("input", q).forEach(function (i) { i.checked = false; }); });
     $("#quiz-score").hidden = true;
     var first = $("#lesson-detail .q input"); if (first) first.focus();
+  });
+
+  /* ---------- Copy lesson link ---------- */
+  document.addEventListener("click", function (e) {
+    var btn = e.target.closest("[data-copy-link]"); if (!btn) return;
+    var url = location.href;
+    function done(msg) { btn.textContent = msg; setTimeout(function () { btn.textContent = "Copy link"; }, 1800); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(function () { done("Link copied"); }, function () { done("Copy from the address bar"); });
+    } else done("Copy from the address bar");
+  });
+
+  /* ---------- Calculator sliders ---------- */
+  $all("input[data-sync]").forEach(function (range) {
+    var box = document.getElementById(range.dataset.sync);
+    range.addEventListener("input", function () { box.value = range.value; calc(); });
+    box.addEventListener("input", function () { if (box.value !== "") range.value = box.value; });
   });
 
   /* ---------- Calculator ---------- */
@@ -254,7 +272,7 @@
     sSel = 0;
     sList.innerHTML = sResults.length ? sResults.map(function (r, i) {
       return '<li role="option" id="sr-' + i + '" aria-selected="' + (i === 0) + '"><a href="' + r.href + '" data-i="' + i + '"><span class="kind">' + r.kind + '</span><span class="r-title">' + esc(r.title) + '</span><span class="r-sub">' + esc(r.sub) + '</span></a></li>';
-    }).join("") : '<li class="empty">No results for “' + esc(sInput.value) + '”. Try a broader word, like “IRA” or “fees”.</li>';
+    }).join("") : '<li class="empty">Nothing found for “' + esc(sInput.value) + '”. Try a simpler word, like “IRA” or “fees”.</li>';
     sInput.setAttribute("aria-activedescendant", sResults.length ? "sr-0" : "");
   }
   function select(i) {

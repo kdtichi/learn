@@ -379,3 +379,48 @@ a.card:hover .more, .card:hover .more { transform: translateX(3px); }
 /* View fade */
 .view:not([hidden]) { animation: fadein .25s ease; }
 @keyframes fadein { from { opacity: .85; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+/* ===== Humanized content pass ===== */
+/* Easier long-form reading */
+.prose { font-size: 1.06rem; }
+.prose p, .prose li { line-height: 1.75; }
+.prose > p:first-of-type { font-size: 1.08rem; }
+.prose em { font-style: normal; background: linear-gradient(transparent 62%, var(--brand-soft) 0); }
+
+/* Callout notes inside lessons */
+.note { position: relative; border-radius: 14px; padding: 16px 20px 16px 52px; margin: 24px 0; border: 1px solid var(--line); background: var(--surface); }
+.note::before { position: absolute; left: 16px; top: 15px; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font: 700 .8rem var(--font-body); }
+.note strong { display: block; font-size: .78rem; text-transform: uppercase; letter-spacing: .07em; margin-bottom: 4px; }
+.note p { margin: 0; color: var(--ink); }
+.note-example { background: var(--surface-2); }
+.note-example::before { content: "e.g."; font-size: .62rem; background: var(--ink); color: var(--bg); }
+.note-example strong { color: var(--ink-2); }
+.note-tip { background: var(--brand-soft); border-color: color-mix(in srgb, var(--brand) 30%, transparent); }
+.note-tip::before { content: "✓"; background: var(--brand); color: var(--brand-ink); }
+.note-tip strong { color: var(--brand); }
+.note-mistake { background: var(--warn-bg); border-color: color-mix(in srgb, var(--warn-ink) 25%, transparent); }
+.note-mistake::before { content: "!"; background: var(--warn-ink); color: var(--warn-bg); }
+.note-mistake strong { color: var(--warn-ink); }
+
+/* "Sound familiar?" questions */
+.questions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.questions a { display: flex; flex-direction: column; justify-content: space-between; gap: 14px; min-height: 120px; padding: 20px 22px; border-radius: 16px; background: var(--surface); border: 1px solid var(--line); color: var(--ink); font-family: var(--font-display); font-weight: 600; font-size: 1.08rem; line-height: 1.35; transition: border-color .2s, transform .15s, box-shadow .2s; }
+.questions a:hover { text-decoration: none; border-color: var(--brand); transform: translateY(-2px); box-shadow: var(--shadow); }
+.questions em { font: 600 .82rem var(--font-body); font-style: normal; color: var(--brand); }
+.questions em::after { content: " →"; }
+@media (max-width: 900px) { .questions { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .questions { grid-template-columns: 1fr; } .questions a { min-height: 0; } }
+
+/* Calculator sliders */
+.calc { gap: 4px 28px; }
+.slider-field { margin-bottom: 18px; }
+.slider-head { display: flex; align-items: center; gap: 8px; }
+.slider-head label { flex: 1; min-width: 0; }
+.slider-head input[type=number] { width: 110px; flex: none; padding: 7px 10px; text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+.slider-head .unit { width: 30px; font-size: .85rem; color: var(--muted); }
+input[type=range] { width: 100%; accent-color: var(--brand); height: 28px; cursor: pointer; }
+
+/* Lesson header actions */
+.lesson-meta { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.copy-btn { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line); background: var(--surface); color: var(--ink-2); border-radius: 8px; padding: 5px 10px; font: 500 .82rem var(--font-body); cursor: pointer; }
+.copy-btn:hover { color: var(--ink); border-color: var(--brand); }
