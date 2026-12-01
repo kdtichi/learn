@@ -33,8 +33,21 @@
     return '<a class="card" href="#broker-' + b.id + '"><div class="monogram">' + b.mono + '</div><h3>' + esc(b.name) +
       '</h3><p>' + esc(b.blurb) + '</p><div class="card-foot"><span class="chip">' + esc(b.cat) + '</span><span class="more">Overview →</span></div></a>';
   }
+  /* Cover art and step diagrams come from assets/guide-art.js (generated). */
+  var ART = window.GUIDE_ART || {};
+  function guideCover(g, cls) {
+    var a = ART[g.id];
+    return a ? a.cover.replace("{cls}", cls) : "";
+  }
+  function guideSteps(g) {
+    var a = ART[g.id];
+    return '<ol class="step-list">' + g.steps.map(function (s, i) {
+      var fig = a && a.steps[i] ? '<figure class="fig">' + a.steps[i].svg + '<figcaption>' + esc(a.steps[i].caption) + '</figcaption></figure>' : "";
+      return '<li><div><p>' + esc(s) + '</p></div>' + fig + '</li>';
+    }).join("") + '</ol>';
+  }
   function guideCard(g) {
-    return '<a class="card" href="#guide-' + g.id + '"><span class="meta">Example: ' + esc(g.broker) + ' · ' + g.mins + ' min read</span><h3>' +
+    return '<a class="card" href="#guide-' + g.id + '">' + guideCover(g, "card-cover") + '<span class="meta">Example: ' + esc(g.broker) + ' · ' + g.mins + ' min read</span><h3>' +
       esc(g.title) + '</h3><p>' + esc(g.summary) + '</p><span class="more">Read guide →</span></a>';
   }
 
@@ -160,7 +173,7 @@
       '<div class="layout-side"><article class="prose">' +
       '<span class="meta">Example: ' + esc(g.broker) + ' · ' + g.mins + ' min read · ' + REVIEWED + '</span>' +
       '<h1 tabindex="-1">' + esc(g.title) + '</h1><p class="lead">' + esc(g.summary) + '</p>' +
-      '<h2>How it works</h2><ol>' + g.steps.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join("") + '</ol>' +
+      guideCover(g, "cover") + '<h2>How it works, step by step</h2>' + guideSteps(g) +
       '<div class="callout"><p>Screens and menu names differ between brokers and change with app updates. Use your broker\'s own help pages for exact steps.</p></div>' +
       '<p class="meta">Educational explainer only. Not a recommendation to buy or sell any security.</p>' +
       '</article><aside class="side card"><h3>Related</h3><a class="more" href="#broker-' + b.id + '">' + esc(b.name) + ' overview →</a>' +

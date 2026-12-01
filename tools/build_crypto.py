@@ -6,7 +6,12 @@ The generated .html files are committed; edit content here and re-run.
 crypto.html (the overview) is hand-written and not generated.
 """
 import html
+import json
 import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import diagrams  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://tutoredspot.com/"
@@ -29,7 +34,9 @@ def head(title, desc, path):
 <link rel="canonical" href="{SITE}{path}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,600..700,0..100,0..1;1,9..144,600..700,0..100,0..1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<meta name="theme-color" content="#4b44d6">
 <link rel="stylesheet" href="assets/styles.css">
 <script src="assets/theme.js"></script>
 <script src="assets/consent.js"></script>
@@ -45,7 +52,7 @@ def head(title, desc, path):
 
 <header class="site-header">
   <div class="container nav">
-    <a class="logo" href="index.html" aria-label="Tutored Spot home"><span class="logo-mark">TS</span><span>Tutored Spot<small>Free investing lessons</small></span></a>
+    <a class="logo" href="index.html" aria-label="Tutored Spot home"><svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true"><rect class="lm-bg" width="40" height="40" rx="12"/><path class="lm-t" d="M17 9.5v16c0 3 1.8 4.5 4.6 4.5H25M11.5 16.5H24" fill="none" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/><circle class="lm-dot" cx="29.5" cy="10.5" r="4.3"/></svg><span class="logo-word">Tutored <em>Spot</em><small>Free investing lessons</small></span></a>
     <div class="nav-tools">
       <button class="icon-btn" id="theme-btn" type="button" aria-label="Switch theme">
         <svg class="i-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z" fill="currentColor"/></svg>
@@ -82,7 +89,7 @@ FOOTER = """
   <div class="container">
     <div class="foot-grid">
       <div>
-        <a class="logo" href="index.html#home"><span class="logo-mark">TS</span><span>Tutored Spot</span></a>
+        <a class="logo" href="index.html#home"><svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true"><rect class="lm-bg" width="40" height="40" rx="12"/><path class="lm-t" d="M17 9.5v16c0 3 1.8 4.5 4.6 4.5H25M11.5 16.5H24" fill="none" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/><circle class="lm-dot" cx="29.5" cy="10.5" r="4.3"/></svg><span class="logo-word">Tutored <em>Spot</em></span></a>
         <p style="margin-top:12px;max-width:320px">Free, independent investing lessons for U.S. beginners.</p>
       </div>
       <div><h4>Learn</h4><ul><li><a href="index.html#lessons">Lessons</a></li><li><a href="index.html#guides">Guides</a></li><li><a href="index.html#brokers">Broker overviews</a></li><li><a href="crypto.html">Crypto platforms</a></li><li><a href="crypto-guides.html">Crypto guides</a></li><li><a href="crypto-faq.html">Crypto FAQ</a></li><li><a href="index.html#glossary">Glossary</a></li><li><a href="index.html#calculator">Calculator</a></li></ul></div>
@@ -508,13 +515,45 @@ GUIDES = [
 
 GUIDE_BY_SLUG = {g["slug"]: g for g in GUIDES}
 
+# Cover art: an AI illustration when one exists in assets/img/guides/,
+# otherwise one of the drawn step diagrams. Drop a new <name>.webp into that
+# folder and re-run to switch a guide to an AI cover.
+COVERS = {
+    "basics": ("crypto-basics", "basics/what-is-crypto", "Illustration of coins and tokens above an open book"),
+    "first-purchase": ("crypto-first-purchase", "first-purchase/order", "Illustration of buying crypto on a phone"),
+    "fees": ("crypto-fees", "fees/spread", "Illustration of a coin losing small slices to fees"),
+    "wallets": ("crypto-wallets", "wallets/phrase", "Illustration of a hardware wallet and recovery phrase"),
+    "security": ("crypto-security", "security/2fa", "Illustration of a shield protecting a phone"),
+    "scams": ("crypto-scams", "scams/rule", "Illustration of a suspicious message on a hook"),
+    "taxes": ("crypto-taxes", "taxes/property", "Illustration of tax forms, a calculator and coins"),
+}
+
+
+def cover_html(img_name, fallback_key, alt, cls):
+    path = f"assets/img/guides/{img_name}.webp"
+    if os.path.exists(os.path.join(ROOT, path)):
+        inner = f'<img src="{path}" alt="{html.escape(alt, quote=True)}" width="1200" height="671" loading="lazy">'
+    else:
+        inner = diagrams.render(fallback_key)
+    return f'<div class="{cls}">{inner}</div>'
+
+
+def guide_cover(g, cls):
+    return cover_html(*COVERS[g["slug"]], cls)
+
+
+def section_html(g, sid, h, content):
+    key = f'{g["slug"]}/{sid}'
+    fig = diagrams.figure(key) if key in diagrams.DIAGRAMS else ""
+    return f'\n<h2 id="{sid}">{h}</h2>{fig}{content}'
+
 
 def guide_href(g):
     return f"crypto-guide-{g['slug']}.html"
 
 
 def guide_card(g):
-    return f"""<a class="card" href="{guide_href(g)}"><span class="num">{g['level']} · {g['minutes']} min</span><h3>{g['title']}</h3><p>{g['summary']}</p><span class="more">Read guide →</span></a>"""
+    return f"""<a class="card" href="{guide_href(g)}">{guide_cover(g, "card-cover")}<span class="num">{g['level']} · {g['minutes']} min</span><h3>{g['title']}</h3><p>{g['summary']}</p><span class="more">Read guide →</span></a>"""
 
 
 def build_guide(i, g):
@@ -522,7 +561,7 @@ def build_guide(i, g):
     others = "".join(
         f'<a href="{guide_href(o)}"{CUR if o is g else ""}>{o["title"]}</a>' for o in GUIDES
     )
-    body_sections = "".join(f'\n<h2 id="{sid}">{h}</h2>{content}' for sid, h, content in g["sections"])
+    body_sections = "".join(section_html(g, sid, h, content) for sid, h, content in g["sections"])
     takeaways = "".join(f"<li>{t}</li>" for t in g["takeaways"])
     prev = GUIDES[i - 1] if i > 0 else None
     nxt = GUIDES[i + 1] if i < len(GUIDES) - 1 else None
@@ -539,6 +578,7 @@ def build_guide(i, g):
         f'{g["level"]} · {g["minutes"]} min read · Reviewed {REVIEWED}',
     ) + f"""<section><div class="container layout-side">
 <article class="prose">
+{guide_cover(g, "cover")}
 {body_sections}
 <div class="takeaways"><h2>Key takeaways</h2><ul>{takeaways}</ul></div>
 <p class="meta">This guide is general education, not investment, tax, or legal advice. Rules, fees, and product features change; confirm details with official sources.</p>
@@ -752,7 +792,31 @@ def write(name, content):
     print("wrote", name)
 
 
+INVESTING_COVERS = {
+    "roth-contribution": ("roth-contribution", "roth-contribution/0", "Illustration of opening a Roth IRA"),
+    "limit-order-ticket": ("limit-order-ticket", "limit-order-ticket/2", "Illustration of an order ticket with a price slider"),
+    "ach-transfers": ("ach-transfers", "ach-transfers/1", "Illustration of money traveling from a bank to a brokerage"),
+    "acats-explained": ("acats-explained", "acats-explained/0", "Illustration of moving an account between brokers"),
+    "automatic-investing": ("automatic-investing", "automatic-investing/1", "Illustration of regular automatic investments"),
+    "paper-trading": ("paper-trading", "paper-trading/0", "Illustration of a practice trading account"),
+}
+
+
+def build_guide_art():
+    art = {}
+    for gid, (img, fallback, alt) in INVESTING_COVERS.items():
+        steps = []
+        i = 0
+        while f"{gid}/{i}" in diagrams.DIAGRAMS:
+            steps.append({"svg": diagrams.render(f"{gid}/{i}"), "caption": diagrams.DIAGRAMS[f"{gid}/{i}"][2]})
+            i += 1
+        art[gid] = {"cover": cover_html(img, fallback, alt, "{cls}"), "steps": steps}
+    return ("/* Generated by tools/build_crypto.py from tools/diagrams.py. Do not edit by hand. */\n"
+            "window.GUIDE_ART = " + json.dumps(art, ensure_ascii=False, separators=(",", ":")) + ";\n")
+
+
 def main():
+    write("assets/guide-art.js", build_guide_art())
     write("crypto-guides.html", build_guides_index())
     for i, g in enumerate(GUIDES):
         write(guide_href(g), build_guide(i, g))
