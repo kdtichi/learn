@@ -432,3 +432,28 @@ input[type=range] { width: 100%; accent-color: var(--brand); height: 28px; curso
 .facts li { display: flex; justify-content: space-between; gap: 12px; }
 .facts span { color: var(--muted); }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+
+/* Crypto section sub-navigation */
+.subnav { background: var(--surface); border-bottom: 1px solid var(--line); }
+.subnav .container { display: flex; align-items: center; gap: 4px; overflow-x: auto; scrollbar-width: none; padding-block: 8px; }
+.subnav .container::-webkit-scrollbar { display: none; }
+.subnav-label { font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--brand); margin-right: 8px; flex: none; }
+.subnav a { flex: none; color: var(--ink-2); font-weight: 500; font-size: .92rem; padding: 6px 12px; border-radius: 999px; }
+.subnav a:hover { background: var(--surface-2); color: var(--ink); text-decoration: none; }
+.subnav a[aria-current="page"] { background: var(--ink); color: var(--bg); }
+
+/* Searchable FAQ / glossary */
+.filter-bar { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 16px; }
+.filter-field { flex: 1 1 320px; max-width: 520px; display: flex; align-items: center; gap: 10px; padding: 0 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--muted); }
+.filter-field:focus-within { outline: 2px solid var(--brand); outline-offset: 1px; }
+.filter-field input { flex: 1; min-width: 0; border: none; background: none; font: inherit; padding: 12px 0; color: var(--ink); outline: none; }
+.jump { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 32px; }
+.jump .chip:hover { background: var(--brand-soft); color: var(--brand); text-decoration: none; }
+.faq-group, .gloss-letter { scroll-margin-top: 96px; margin-bottom: 40px; }
+.faq-group h2, .gloss-letter h2 { font-size: 1.35rem; }
+.faq-group[hidden], .gloss-letter[hidden], .faq details[hidden] { display: none; }
+.faq details { scroll-margin-top: 96px; }
+.faq details p a { white-space: nowrap; }
+.gloss-letter .glossary { margin-top: 0; }
+.path { margin: 8px 0 0; padding-left: 1.2em; color: var(--ink-2); display: grid; gap: 6px; }
+.prose h2 { scroll-margin-top: 96px; }

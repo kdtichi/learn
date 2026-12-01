@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Wallets and self-custody · Tutored Spot</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="What a wallet really stores, the trade-off between convenience and control, and how to protect a recovery phrase.">
+<link rel="canonical" href="https://tutoredspot.com/crypto-guide-wallets.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="assets/styles.css">
+<script src="assets/theme.js"></script>
+<script src="assets/consent.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="notice">
+  <div class="container">
+    <p>Free educational content only, not investment advice. Not affiliated with any crypto platform. Crypto is highly volatile and not SIPC or FDIC protected. <a href="disclosures.html">Read our disclosures</a></p>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="container nav">
+    <a class="logo" href="index.html" aria-label="Tutored Spot home"><span class="logo-mark">TS</span><span>Tutored Spot<small>Free investing lessons</small></span></a>
+    <div class="nav-tools">
+      <button class="icon-btn" id="theme-btn" type="button" aria-label="Switch theme">
+        <svg class="i-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z" fill="currentColor"/></svg>
+        <svg class="i-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg>
+      </button>
+      <a class="btn btn-ghost btn-sm" href="index.html">← Back to home</a>
+    </div>
+  </div>
+</header>
+<nav class="subnav" aria-label="Crypto section">
+  <div class="container"><span class="subnav-label">Crypto</span><a href="crypto.html">Overview</a><a href="crypto-guides.html" aria-current="page">Guides</a><a href="crypto-faq.html">FAQ</a><a href="crypto-glossary.html">Glossary</a></div>
+</nav>
+
+<main id="main">
+<div class="page-head"><div class="container">
+  <div class="crumbs"><a href="index.html">Home</a> / <a href="crypto.html">Crypto</a> / <a href="crypto-guides.html">Guides</a> / Wallets and self-custody</div>
+  <h1>Wallets and self-custody</h1>
+  <p>What a wallet really stores, the trade-off between convenience and control, and how to protect a recovery phrase.</p>
+  <p class="meta">Intermediate · 8 min read · Reviewed December 2026</p>
+</div></div>
+<section><div class="container layout-side">
+<article class="prose">
+
+<h2 id="what">What a wallet stores</h2>
+<p>Your coins never live "inside" a wallet; they live on the blockchain. A wallet stores the <strong>private keys</strong> that let you move them. Most wallets generate those keys from a <strong>recovery phrase</strong> (also called a seed phrase) of 12 or 24 words. Anyone with those words can take everything.</p>
+
+<h2 id="custodial">Custodial vs. non-custodial</h2>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col"></th><th scope="col">Custodial (on a platform)</th><th scope="col">Non-custodial (self-custody)</th></tr></thead>
+<tbody>
+<tr><th scope="row">Who holds the keys</th><td>The company</td><td>You</td></tr>
+<tr><th scope="row">Forgot your password?</th><td>Reset via support</td><td>Only your recovery phrase can help</td></tr>
+<tr><th scope="row">If the company fails</th><td>Your coins may be stuck in bankruptcy</td><td>Not affected</td></tr>
+<tr><th scope="row">Main risk</th><td>Company failure, account freeze</td><td>Losing or leaking your phrase</td></tr>
+</tbody></table></div>
+<p>The saying "not your keys, not your coins" refers to the custodial risk. But self-custody moves all of the responsibility to you, and mistakes can't be undone.</p>
+
+<h2 id="hot-cold">Hot wallets and cold wallets</h2>
+<ul>
+<li><strong>Hot wallet:</strong> an app or browser extension on an internet-connected device. Convenient for small, frequent use. Exposed to malware and phishing.</li>
+<li><strong>Cold (hardware) wallet:</strong> a small device that keeps keys offline and signs transactions on its own screen. Better for larger, long-term amounts. Buy only from the manufacturer directly, never second-hand.</li>
+</ul>
+
+<h2 id="phrase">Protecting your recovery phrase</h2>
+<ul>
+<li>Write it on paper (or stamp it in metal). Never type it into a website, email, cloud note, or photo.</li>
+<li>Store it somewhere safe from fire and water, and consider a second copy in a separate location.</li>
+<li>No legitimate company, support agent, or app will ever ask you for it.</li>
+</ul>
+<div class="note note-mistake"><strong>Common mistake</strong><p>Taking a screenshot of the recovery phrase "just for now". Photos sync to cloud accounts, which are a common target for hackers.</p></div>
+<h2 id="sending">Sending crypto safely</h2>
+<ol>
+<li>Copy the address, don't retype it, and check the first and last several characters after pasting.</li>
+<li>Make sure both sides use the same network (for example, Ethereum vs. a different chain).</li>
+<li>For a new address, send a small test amount first.</li>
+</ol>
+<p>Blockchain transfers are final. There's no "dispute" button.</p>
+
+<div class="takeaways"><h2>Key takeaways</h2><ul><li>A wallet holds keys, not coins. The recovery phrase is the master key.</li><li>Custodial is easier but exposes you to company failure; self-custody puts all responsibility on you.</li><li>Use hot wallets for small amounts and hardware wallets for long-term holdings.</li><li>Test with a small amount before any large transfer.</li></ul></div>
+<p class="meta">This guide is general education, not investment, tax, or legal advice. Rules, fees, and product features change; confirm details with official sources.</p>
+<div class="pager"><a class="btn btn-ghost" href="crypto-guide-fees.html">← Crypto fees, decoded</a><a class="btn btn-primary" href="crypto-guide-security.html">Securing your crypto account →</a></div>
+</article>
+<aside class="side">
+  <div class="card"><h3>In this guide</h3><nav class="toc" aria-label="In this guide"><a href="#what">What a wallet stores</a><a href="#custodial">Custodial vs. non-custodial</a><a href="#hot-cold">Hot wallets and cold wallets</a><a href="#phrase">Protecting your recovery phrase</a><a href="#sending">Sending crypto safely</a></nav></div>
+  <div class="card" style="margin-top:16px"><h3>All crypto guides</h3><nav class="toc" aria-label="All crypto guides"><a href="crypto-guide-basics.html">What you're actually buying</a><a href="crypto-guide-first-purchase.html">Making your first crypto purchase</a><a href="crypto-guide-fees.html">Crypto fees, decoded</a><a href="crypto-guide-wallets.html" aria-current="page">Wallets and self-custody</a><a href="crypto-guide-security.html">Securing your crypto account</a><a href="crypto-guide-scams.html">Spotting crypto scams</a><a href="crypto-guide-taxes.html">Crypto taxes for U.S. beginners</a></nav></div>
+</aside>
+</div></section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <a class="logo" href="index.html#home"><span class="logo-mark">TS</span><span>Tutored Spot</span></a>
+        <p style="margin-top:12px;max-width:320px">Free, independent investing lessons for U.S. beginners.</p>
+      </div>
+      <div><h4>Learn</h4><ul><li><a href="index.html#lessons">Lessons</a></li><li><a href="index.html#guides">Guides</a></li><li><a href="index.html#brokers">Broker overviews</a></li><li><a href="crypto.html">Crypto platforms</a></li><li><a href="crypto-guides.html">Crypto guides</a></li><li><a href="crypto-faq.html">Crypto FAQ</a></li><li><a href="index.html#glossary">Glossary</a></li><li><a href="index.html#calculator">Calculator</a></li></ul></div>
+      <div><h4>Stay safe</h4><ul><li><a href="index.html#safety">Investor safety</a></li><li><a href="crypto-guide-scams.html">Spotting crypto scams</a></li><li><a href="contact.html">Contact Tutored Spot</a></li></ul></div>
+      <div><h4>Company</h4><ul><li><a href="index.html#about">About</a></li><li><a href="disclosures.html">Disclosures</a></li><li><a href="privacy.html">Privacy Policy</a></li><li><a href="terms.html">Terms of Use</a></li><li><a href="cookies.html">Cookie Policy</a></li><li><a href="privacy.html#your-privacy-choices">Your Privacy Choices</a></li><li><a href="#" data-cookie-settings>Cookie settings</a></li></ul></div>
+    </div>
+    <div class="disclaimer">
+      <p>Tutored Spot is an independent educational website. It is not a broker-dealer, investment adviser, bank, or crypto exchange, and is not affiliated with any firm mentioned. Firm names are trademarks of their owners. Content is general information, not investment, tax, or legal advice. Crypto assets are highly volatile, can lose all of their value, and are not protected by SIPC or FDIC. Past performance does not guarantee future results.</p>
+      <p>Tutored Spot is operated by <span class="ph">[Company legal name]</span>, 2023, Old Faridabad, Faridabad, Haryana 120001, India · <span class="ph">[hello@tutoredspot.com]</span></p>
+      <p>© 2026 Tutored Spot. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<div class="cookie" id="cookie-banner" role="region" aria-label="Cookie choices" hidden>
+  <div class="container cookie-inner">
+    <p>We use essential cookies to run this site. With your permission we also use analytics and advertising cookies (including Google) to measure and personalize ads. You can change your choice at any time. See our <a href="cookies.html">Cookie Policy</a> and <a href="privacy.html">Privacy Policy</a>.</p>
+    <div class="cookie-actions">
+      <button class="btn btn-ghost btn-sm" id="cookie-reject">Reject non-essential</button>
+      <button class="btn btn-primary btn-sm" id="cookie-accept">Accept all</button>
+    </div>
+  </div>
+</div>
+</body>
+</html>
